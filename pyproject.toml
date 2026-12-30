@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixdown"
+version = "0.1.0"
+description = "Turn YouTube and Spotify links into MP3s"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "yt-dlp[default]",
+    "deno",
+    "mutagen",
+    "certifi",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx2",
+    "pytest>=8",
+    "setuptools>=77",
+]
+
+[project.gui-scripts]
+mixdown = "mixdown.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mixdown*"]
+
+[tool.setuptools.package-data]
+mixdown = ["web/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

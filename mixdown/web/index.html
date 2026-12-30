@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixdown</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Mixdown</div>
+    <button class="theme" id="theme"></button>
+  </header>
+  <p class="lost" id="lost" role="alert" hidden></p>
+  <p class="demo" id="demo" hidden>Demo mode: sample songs and generated test tones. Nothing comes from YouTube or Spotify.</p>
+  <form class="paste" id="paste">
+    <input id="link" placeholder="Paste a link or search for a song" aria-label="Link or song" autocomplete="off">
+    <button class="btn" id="go">Go</button>
+  </form>
+  <div class="error" id="error" role="alert" hidden></div>
+  <p class="hint" id="status" hidden></p>
+  <section class="results" id="results" hidden></section>
+  <main id="view"></main>
+</div>
+<dialog class="picker" id="picker" aria-label="Choose a folder">
+  <h2>Choose a folder</h2>
+  <form class="picker-path" id="picker-path">
+    <input id="folder-path" placeholder="Choose below, or type a full path" aria-label="Folder path" autocomplete="off">
+    <button class="retry">Open</button>
+  </form>
+  <div class="error" id="picker-error" role="alert" hidden></div>
+  <div class="folder-list" id="folder-list"></div>
+  <div class="picker-actions">
+    <button class="quiet" id="picker-cancel">Cancel</button>
+    <button class="btn" id="picker-use" disabled>Use this folder</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
